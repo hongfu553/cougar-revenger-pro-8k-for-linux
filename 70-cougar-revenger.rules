@@ -1,0 +1,2 @@
+# COUGAR Revenger Pro 8K 2.4 GHz dongle: allow the logged-in user to open hidraw
+KERNEL=="hidraw*", ATTRS{idVendor}=="3554", ATTRS{idProduct}=="f517", MODE="0660", TAG+="uaccess"

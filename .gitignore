@@ -1,0 +1,14 @@
+# Proprietary COUGAR software used for analysis: never commit
+windows-files/
+
+__pycache__/
+
+# Kernel build output
+*.ko
+*.ko.*
+*.o
+*.mod
+*.mod.c
+.*.cmd
+Module.symvers
+modules.order

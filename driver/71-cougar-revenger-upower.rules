@@ -1,0 +1,10 @@
+# COUGAR Revenger Pro 8K 2.4 GHz dongle: make upower label the battery as a mouse.
+#
+# upower picks the battery's device type from every input device under the same
+# USB device, and "keyboard" outranks "mouse". The dongle's interface 2 is a
+# keyboard used only for macro output, so upower calls the mouse a keyboard.
+#
+# Clear ID_INPUT_KEYBOARD on the inputN nodes only. upower reads those nodes.
+# libinput/X/Wayland read the eventN nodes, which keep their properties, so the
+# macro keys keep working.
+SUBSYSTEM=="input", KERNEL=="input[0-9]*", ATTRS{idVendor}=="3554", ATTRS{idProduct}=="f517", ENV{ID_INPUT_KEYBOARD}=="1", ENV{ID_INPUT_KEYBOARD}="0"
